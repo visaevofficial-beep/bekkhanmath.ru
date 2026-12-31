@@ -1,0 +1,254 @@
+input[data-field]{display:none!important}
+.field{flex:1;min-width:0;min-height:40px;padding:4px 12px;text-align:left;overflow-x:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;font:inherit;cursor:pointer}
+
+.kb.kb-float{position:fixed;z-index:100;inset:auto 0 0;width:min(440px,100%);max-height:85dvh;margin-inline:auto}
+.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.graph-tools{flex-wrap:wrap}
+#calc-lines .calc-line{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px}
+#calc-lines .calc-line .io{display:contents}
+#calc-lines .calc-line>*,#calc-lines .calc-line .io>*{order:1;position:static;margin:0}
+#calc-lines .calc-line .calc-n{order:0;margin-right:auto}
+#calc-lines .calc-line .calc-del{order:2}
+#calc-lines .calc-line .field{order:3;flex:0 0 100%;border:0;background:none}
+#calc-lines .calc-line .calc-res{order:4;margin-left:auto;max-width:calc(100% - 64px);overflow-x:auto}
+#calc-lines .calc-line .calc-sw{order:5}
+.field .katex-display,.calc-res .katex-display{margin:0;text-align:left}
+.calc-sw{min-width:40px;min-height:36px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer}
+.calc-sw[hidden]{display:none}
+.kb-top{position:sticky;top:-14px;z-index:2;background:var(--surface);padding:6px 0}
+.kb .kb-head{position:static;display:flex;gap:6px}
+.kb-head .io{display:flex;flex:1;min-width:0;gap:6px}
+.kb-head input{flex:1;min-width:0}
+.kb .kb-done{min-height:0;padding:0}
+
+.kb .kb-head{flex-wrap:wrap}
+.kb-head .io{display:contents}
+.kb .kb-head .io-btn{order:1}
+.kb .kb-head .kb-done{order:2;margin-left:auto}
+.kb .kb-head .kb-clear{order:1}
+.kb .kb-head .kb-in{order:4;flex:1 0 100%;width:100%}
+.kb .calc-keys{display:grid;gap:6px;grid-template-columns:repeat(6,minmax(0,1fr))}
+.kb .kb-arrows{grid-template-columns:repeat(4,1fr)}
+.kb .kb-num{grid-template-columns:repeat(5,1fr)}
+.kb .kp-sub{grid-column:1/-1}
+.kb .calc-keys[hidden],.kb #calc-extra{display:flex;flex-direction:column;gap:10px}
+#calc-lines .calc-line *,.fn-row>*{opacity:1!important;visibility:inherit}
+.fn-row>#an-box{flex:0 0 100%;grid-column:1/-1;min-width:0}
+#an-box[hidden],#an-box [hidden]{display:none!important}
+.graph-param .io{display:flex!important;gap:4px;min-width:0}
+#calc-extra[hidden]{display:none!important}
+.kb math-field.kb-in{display:block;width:100%;min-height:64px;margin-top:6px;padding:8px 12px;font-size:1.35rem;background:var(--card);color:var(--ink);border:1px solid var(--accent);border-radius:12px;--caret-color:var(--accent);--contains-highlight-background-color:transparent}
+math-field::part(virtual-keyboard-toggle),math-field::part(menu-toggle){display:none}
+math-field.field{display:block;cursor:text;font-size:1.15rem;--caret-color:var(--accent);--contains-highlight-background-color:transparent}
+math-field.field:focus-within{outline:2px solid var(--accent);outline-offset:-2px;border-radius:10px}
+math-field.field.is-bad{border-color:#ef4444}
+.kb-split{display:none}
+@media(min-width:1001px){
+.kb math-field.kb-in{display:none}
+.graph-layout .kb{width:min(var(--kw,360px),calc(100% - 20px))}
+.tools-section .graph-layout.kb-on .gl-split.kb-split:not([hidden]){display:flex;z-index:11;right:auto;left:calc(var(--off) + var(--kw,360px))}
+.graph-layout .kb .kb-res,.graph-layout .kb:not(.kb-float) .kb-top{display:none!important}
+.tools-section .graph-layout .gl-split.kb-split.is-closed{display:flex;z-index:4;right:auto;left:var(--off)}
+.tools-section .graph-layout .calc-stage .calc-lines{left:calc(var(--off) + 14px)}
+.tools-section .graph-layout.kb-on .calc-stage .calc-lines{left:calc(var(--off) + var(--kw,360px) + 14px)}
+}
+.tools-section .tools-sub.tools-all{width:100%;margin:0 0 20px;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+@media(max-width:700px){.tools-section .tools-sub.tools-all{grid-auto-columns:max-content;overflow-x:auto}}
+.tr-vals[hidden]{display:none}
+.tr-vals>div{display:grid;place-items:center;min-height:58px;text-align:center;overflow-x:auto}
+.st-vals .katex,.graph-param label .katex{font-size:1.15em}
+:is(#g-list,#c-list) .fn-row>.io{display:flex;grid-column:1/-1}
+#calc-lines .calc-line.is-ph *,:is(#g-list,#c-list) .fn-row.is-ph *{visibility:hidden!important}
+#calc-lines .calc-line{padding-left:16px;padding-right:8px}
+#calc-lines .calc-line .field{border:1px solid var(--line);background:var(--card)}
+#calc-lines .calc-line .field.kb-target,.field.kb-target{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:-2px}
+#calc-new{display:block;margin:10px 16px;min-height:42px}
+.kb .calc-keys.kp-sub:not(:popover-open){display:none!important}
+.kb .calc-keys.kp-sub{position:fixed;inset:0;margin:auto;width:min(360px,calc(100% - 24px));height:fit-content;max-height:80dvh;overflow:auto;padding:14px;border:1px solid var(--line);border-radius:20px;color:var(--ink);background:var(--surface)}
+.kp-sub::backdrop{background:rgba(0,0,0,.45)}
+.kb .kp-close{grid-column:1/-1;order:-1;justify-self:end;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;color:inherit;background:none;font-size:20px;cursor:pointer}
+.mx-name,input.mx-name{font-family:KaTeX_Math,serif;font-style:italic}
+
+@media(max-width:1000px){
+.kb .kb-head .kb-done{display:grid;place-items:center;width:56px;height:40px;padding:0;border:1px solid var(--line);border-radius:999px;color:var(--ink);background:var(--surface);cursor:pointer}
+
+.kb .kb-head .kb-done{order:-1;flex:0 0 56px;margin:0 calc(50% - 28px) 4px}
+.kb-done .ico{width:24px;height:24px}
+
+.calc-stage .calc-lines{padding-bottom:48px}
+}
+#mx-names{display:none!important}
+/* параметр: буква, поле и кнопки в одном ряду, ползунок под ними */
+.graph-param.graph-param{grid-template-columns:auto minmax(0,1fr)!important;gap:8px 10px}
+.graph-param.graph-param>label{grid-area:1/1!important;min-width:18px}
+.graph-param.graph-param>:is(.io,input:not([type=range]),math-field,output){grid-area:1/2!important;width:100%;min-width:0}
+.graph-param.graph-param>input[type=range]{grid-area:2/1/3/3!important;width:100%}
+.graph-param .io>math-field{flex:1;min-width:0}
+#calc-extra,#calc-extra>*{width:100%;min-width:0;align-self:stretch}
+/* поле ввода клавиатуры на телефоне не меняет высоту, поэтому кнопки не прыгают */
+@media(max-width:1000px){.kb math-field.kb-in{height:76px;min-height:76px;max-height:76px;overflow:auto}}
+
+/* правая панель калькулятора пуста — скрыта */
+.tools-section .graph-layout.no-panel{--pr:0px!important;--panel-h:0px!important}
+.tools-section .graph-layout.no-panel :is(.graph-panel,.gl-split:not(.kb-split),.gl-handle){display:none!important}
+.graph-param.graph-param>input.var-name.var-name{grid-area:1/1!important;width:30px;height:30px;min-height:30px;padding:0;border:0;border-radius:50%;text-align:center;font-size:16px;color:var(--white);background:var(--accent)}
+/* ответ в клавиатуре: постоянная высота, чтобы клавиши не прыгали */
+.kb .kb-res{display:flex;align-items:center;justify-content:flex-end;gap:6px;height:68px;overflow:hidden;font-weight:inherit}
+.kb-res>.calc-res{min-width:0;max-height:100%;overflow:auto}
+.calc-sw{padding:0 8px}
+@media(max-width:1000px){}
+.graph-hint:empty{display:none}
+.tool-note{margin:12px 4px 0;color:var(--muted);font-size:14px;line-height:1.5}
+/* все кнопки поверх окна одного размера */
+.graph-tools.graph-tools button{box-sizing:border-box;width:42px;min-width:42px;height:42px;min-height:42px;padding:0;display:grid;place-items:center;border:1px solid var(--line);border-radius:999px}
+.graph-tools.graph-tools button.graph-tools-wide{width:auto;padding:0 14px}
+.graph-tools.graph-tools button svg{width:18px;height:18px}
+.graph-tools.graph-tools button[hidden]{display:none}
+
+#calc-lines .calc-line{margin:0 14px 8px 0;padding-bottom:8px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+#calc-lines .calc-line.is-ph{outline:0;border:1.5px dashed var(--accent);border-radius:12px;background:var(--accent-soft)}
+#calc-lines .calc-line.rd-ghost{border-color:var(--accent);border-radius:12px;background:var(--surface)}
+#calc-lines .calc-res:not(.is-err):not(.is-def),.kb .calc-res:not(.is-err):not(.is-def){color:var(--ink)}
+
+
+#calc-new{display:block;margin:10px auto;text-align:center}
+#calc-lines .calc-line{padding-left:10px;padding-right:10px}
+#calc-lines .calc-line .field{margin:0;width:100%;min-width:0}
+.calc-stage .calc-lines{scrollbar-gutter:stable both-edges}
+.mx-size output{min-width:18px;text-align:center}
+
+.mx-size .mx-mini:disabled{opacity:.3;cursor:default}
+.graph-tools>.tool-broom{margin-right:auto!important}
+@media(min-width:1001px){
+.tools-section .graph-layout .graph-tools{left:calc(var(--off) + 14px)}
+.tools-section .graph-layout.kb-on .graph-tools{left:calc(var(--off) + var(--kw,360px) + 14px)}
+}
+#seq-view{display:flex;flex-direction:column;gap:10px;padding-left:14px;padding-right:14px}
+#seq-view>*{flex:none;width:100%;max-width:520px;margin:0 auto}
+#seq-init{display:flex;flex-direction:column;gap:8px}
+#seq-init:empty{display:none}
+.seq-row{display:flex;align-items:center;gap:8px}
+.seq-row .field{flex:1;min-width:0}
+.seq-table{border-collapse:collapse}
+.seq-row>span{min-width:44px}
+.seq-row .io{display:flex;flex:1;min-width:0;align-items:center;gap:4px}
+.seq-row .io>math-field{flex:1;min-width:0}
+.seq-table td:last-child{width:40px;padding-right:0;text-align:right}
+.seq-table th,.seq-table td{padding:5px 10px;border-bottom:1px solid var(--line);text-align:left}
+.seq-err{color:var(--muted)}
+.seq-table{table-layout:fixed}
+.seq-table th:first-child{width:72px}
+.seq-table th:last-child{width:40px}
+.seq-table td{height:42px;overflow-x:auto;white-space:nowrap}
+.seq-row>.fn-del{flex:none}
+@media(min-width:1001px){.tools-section .graph-layout #seq-view{right:calc(var(--off) + var(--pr) + 14px)}}
+/* перетаскивание — слева */
+#calc-lines .calc-line .row-grip{order:-1!important}
+:is(#g-list,#c-list) .fn-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+:is(#g-list,#c-list) .fn-row::after{content:"";order:3;flex-basis:100%}
+:is(#g-list,#c-list) .fn-row>.row-grip{order:-1;opacity:1}
+:is(#g-list,#c-list) .fn-row{background-image:none}
+:is(#g-list,#c-list) .fn-row::before{content:"";order:0;width:12px;height:12px;border-radius:50%;background:var(--fn,var(--royal));margin-right:auto}
+:is(#g-list,#c-list) .fn-row>.io{display:contents}
+:is(#g-list,#c-list) .fn-row .io>.io-btn{order:1}
+:is(#g-list,#c-list) .fn-row>.fn-del{order:2}
+:is(#g-list,#c-list) .fn-row>.fn-name{order:4;flex:none;min-width:46px}
+:is(#g-list,#c-list) .fn-row .io>:not(.io-btn){order:5;flex:1 1 0;min-width:0}
+:is(#g-list,#c-list) .fn-row::after{height:0;margin-top:-6px}
+:is(#g-list,#c-list) .fn-row>.fn-res,:is(#g-list,#c-list) .fn-row>.fn-error{order:6;width:100%}
+:is(#g-list,#c-list) .fn-row>.fn-tools{order:7;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+:is(#g-list,#c-list) .fn-tools>.fn-an{width:100%;min-height:46px;display:grid;place-items:center;margin:0}
+:is(#g-list,#c-list) .fn-row>[hidden]{display:none}
+:is(#g-list,#c-list) .fn-row>#an-box{order:8;width:100%}
+:is(#g-list,#c-list) .fn-row>#an-box[hidden]{display:none}
+:is(#g-list,#c-list) .fn-row.is-ph::before{visibility:hidden}
+:is(#g-list,#c-list) .fn-row>input.fn-name{order:4;flex:none;width:30px;min-width:30px;height:30px;padding:0;border:0;border-radius:50%;text-align:center;font-size:16px;color:var(--white,#fff);background:var(--accent,#1b3f94)}
+#c-list .fn-row>.c-an{order:8;width:100%}
+#c-list .c-an[hidden]{display:none}
+#c-list .st-out{overflow-x:auto}
+
+:is(#g-list,#c-list) .fn-row:focus-within{border-color:var(--line);box-shadow:none}
+#c-list .fn-row::before{background:none}
+#g-list .fn-row::before{content:none}
+#g-list .fn-row>.fn-color{order:0;width:24px;height:24px;margin-right:auto;padding:0;border:0;background:none;cursor:pointer}
+.fn-color::-webkit-color-swatch-wrapper{padding:2px}.fn-color::-webkit-color-swatch{border:0;border-radius:50%}.fn-color::-moz-color-swatch{border:0;border-radius:50%}
+.tr-vals>div[role=button]{cursor:pointer}
+.tr-vals>div[aria-pressed=true]{border-color:var(--c);box-shadow:0 0 0 2px var(--c)}
+
+/* высота полей постоянна: дробь и целое число не сдвигают соседние блоки */
+math-field.field.field,#calc-lines .calc-line math-field.field{display:flex!important;flex-direction:column;justify-content:safe center;box-sizing:border-box;height:56px!important;min-height:56px!important;max-height:56px!important;overflow:auto}
+.tr-vals>div{box-sizing:border-box;min-height:68px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.tr-vals>div[hidden]{display:none}
+
+.c-tool span,.graph-panel p.graph-help:not([id]),.mx-note{display:none}
+.tab-ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+
+#calc-lines>#calc-new{display:block;box-sizing:border-box;width:calc(100% - 14px);margin:10px 14px 10px 0}
+#g-list .st-out{overflow-x:auto}
+
+/* ответ занимает всю ширину под полем ввода, высота как у поля; F/D — в строке кнопок */
+#calc-lines .calc-line .calc-sw{order:1}
+#calc-lines .calc-line .calc-res{order:4;flex:0 0 100%;max-width:100%;margin:0;box-sizing:border-box;display:flex;align-items:center;justify-content:safe flex-end;gap:8px;min-height:56px;overflow:auto}
+#calc-lines .calc-line:not(.is-mx) .calc-res{height:56px}
+
+@media(max-width:700px){.tools-section .tools-sub.tools-all{width:100%;grid-auto-columns:minmax(0,1fr);overflow:visible}
+.tools-section .tools-sub.tools-all .tools-tab{min-width:0;padding-left:0;padding-right:0}}
+#calc-lines .calc-line{margin:0 14px 8px}
+#calc-lines>#calc-new{width:calc(100% - 28px);margin:10px 14px}
+#calc-lines .calc-line .calc-sw:disabled{opacity:.35!important;cursor:default}
+@media(max-width:1000px){#seq-view{overflow-x:hidden}
+#seq-view>*{box-sizing:border-box;min-width:0}}
+
+.seq-table tr.seq-up td{border-bottom-color:#22c55e}
+.seq-table tr.seq-down td{border-bottom-color:#ef4444}
+
+
+math-field.field.field,#calc-lines .calc-line math-field.field{height:84px!important;min-height:84px!important;max-height:84px!important}
+#calc-lines .calc-line .calc-res{min-height:84px}
+#calc-lines .calc-line:not(.is-mx) .calc-res{height:84px}
+.mx-head{flex-wrap:wrap}
+.mx-head .mx-size{flex-wrap:wrap;min-width:0;max-width:100%}
+.mx-dim{display:inline-flex;align-items:center;gap:4px}
+.mx-head .mx-acts{display:flex;flex:0 0 100%;justify-content:space-between;margin:0}
+.mx-head .mx-acts .mx-mini{flex:1 1 0;width:auto;min-width:0}
+#mx-mats:not(:empty){margin-bottom:16px}
+#q-vars{margin-top:12px}
+#q-vars .graph-param{height:auto}
+
+/* видимость графика: глаз справа от выбора цвета */
+#g-list .fn-row>.fn-color{margin-right:0}
+#g-list .fn-row>.fn-eye{order:0;margin-right:auto}
+/* кнопка направления номеров */
+#seq-dir{display:grid;place-items:center}
+/* общая левая колонка: a_n, под ней крестики начальных значений */
+.seq-row>span:not(.io){flex:none;width:44px;text-align:center}
+#seq-init .seq-row>.fn-del{margin:0 7px}
+
+/* n1 и n2: −10 −1 [поле] +1 +10, по центру */
+#seq-view .seq-row.mx-size{justify-content:center;gap:4px}
+#seq-view .mx-size .mx-mini{width:auto;min-width:40px;height:36px}
+#seq-view .mx-size input{box-sizing:content-box;width:7.5ch;min-width:0;height:34px;padding:0 8px;font-size:16px}
+#seq-view .mx-size input.is-bad{border-color:#ef4444}
+/* столбец a_n начинается на 2/5 ширины таблицы */
+.seq-table th:first-child{width:40%}
+/* цвет графика: как в разделах планировщика, размером с «глазик» */
+#g-list .fn-row>.fn-color{-webkit-appearance:none;appearance:none;box-sizing:border-box;width:28px;height:30px;padding:0;overflow:hidden;border:2px solid transparent;border-radius:9px;background:none;box-shadow:0 0 0 1px var(--line)}
+#g-list .fn-color::-webkit-color-swatch-wrapper{padding:0}
+#g-list .fn-color::-webkit-color-swatch{border:0;border-radius:0}
+#g-list .fn-color::-moz-color-swatch{border:0;border-radius:0}
+/* блоки функций: отступы как в блоках матриц (края 12, ряды 10, кнопки 6) */
+:is(#g-list,#c-list) .fn-row{padding:12px;gap:10px 6px}
+:is(#g-list,#c-list) .fn-row::after{margin-top:-10px}
+:is(#g-list,#c-list) .fn-row>:is(.fn-res,.fn-error){margin:0}
+:is(#g-list,#c-list) .fn-row>.fn-tools{gap:6px}
+:is(#g-list,#c-list) .fn-row .st-group{gap:10px}
+
+/* строки калькулятора: те же отступы, что в блоках матриц */
+#calc-lines .calc-line{margin:0 14px 10px;padding:12px;gap:10px 6px}
+#calc-lines .calc-line .calc-res{gap:6px;padding:0}
+
+/* параметры: подпись с полем, под ними ползунок, под ним ×0,1 и ×10 на всю ширину */
+.graph-param.graph-param{gap:6px 10px;margin:0}
+.graph-param.graph-param>.scale-btns{grid-area:3/1/4/3;display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}
+.scale-btns>.mx-mini{width:100%;min-width:0;height:32px}
+.graph-params:not([hidden]){display:flex;flex-direction:column;gap:14px}

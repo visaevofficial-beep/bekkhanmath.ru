@@ -1,0 +1,16 @@
+.showcase{padding-top:112px}
+.show-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.show-card{display:flex;flex-direction:column;gap:10px;padding:12px;border:1px solid var(--line);border-radius:24px;color:var(--ink);transition:border-color var(--t),box-shadow var(--t)}
+.show-card:hover,.show-card:focus-visible{border-color:var(--accent);box-shadow:0 0 18px var(--accent)}
+.show-card canvas{display:block;width:100%;aspect-ratio:4/3}
+.show-card h2{margin:0;font-size:1rem;text-align:center}
+@media(max-width:1000px){.show-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.show-grid{gap:8px}.show-card{padding:8px}.show-card h2{font-size:.8rem}}
+
+.show-movie{position:relative;margin-bottom:14px;border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.show-movie canvas{display:block;width:100%;max-width:880px;margin:0 auto;aspect-ratio:4/3}
+
+
+.show-movie canvas{cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+/* телефон: вертикальная раскладка, окно целиком помещается на экране */
+.show-movie canvas.is-tall{width:100%;height:auto;aspect-ratio:360/760;max-height:calc(100vh - 16px);max-height:calc(100svh - 16px)}
